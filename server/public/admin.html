@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Tahoma,sans-serif;background:#f4f6fb;color:#1b2333}
+header{background:#1e3a8a;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:#fff;border-bottom:1px solid #dde3ee}
+nav button{white-space:nowrap}
+main{padding:14px;max-width:1200px;margin:auto}
+button{background:#1e3a8a;color:#fff;border:0;border-radius:8px;padding:7px 12px;cursor:pointer;margin:2px;font-size:13px}
+button.o{background:#fff;color:#1e3a8a;border:1px solid #1e3a8a}
+input,select,textarea{padding:8px;border:1px solid #c5cde0;border-radius:8px;margin:3px;font-size:14px;max-width:100%}
+.w{overflow-x:auto;background:#fff;border-radius:10px;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px;border-bottom:1px solid #eef1f7;text-align:right;white-space:nowrap}
+th{background:#eef2fb}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.c{background:#fff;border-radius:10px;padding:12px}.c small{display:block;color:#667}.c b{font-size:20px}
+.f{background:#fff;padding:10px;border-radius:10px;display:flex;flex-wrap:wrap;align-items:center}
+#login{max-width:340px;margin:60px auto;background:#fff;padding:20px;border-radius:12px}
+#login input{width:100%}
+.err{color:#c00}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="admin.js"></script>
+</body>
+</html>

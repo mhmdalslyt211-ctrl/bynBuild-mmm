@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: app
+    volumes: [dbdata:/var/lib/postgresql/data]
+  api:
+    build: .
+    restart: always
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://app:${DB_PASSWORD}@db:5432/app
+      PORT: "3000"
+    depends_on: [db]
+  caddy:
+    image: caddy:2-alpine
+    restart: always
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro, caddy:/data]
+    depends_on: [api]
+  backup:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      PGPASSWORD: ${DB_PASSWORD}
+    volumes: [./backups:/backups]
+    depends_on: [db]
+    command: sh -c 'sleep 30; while true; do pg_dump -h db -U app app | gzip > /backups/$$(date +%F).sql.gz; find /backups -mtime +30 -delete; sleep 86400; done'
+volumes:
+  dbdata:
+  caddy:
